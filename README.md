@@ -54,3 +54,31 @@ The static website lives in `docs/`. Preview locally using `python -m http.serve
 ## Command line
 
 After local installation: `lisankit strip --text "كِتَابٌ"`, `lisankit frequency --file sample.txt`, or `python -m lisankit tokens --text "كتاب قلم"`. Omit source flags to read stdin. Tokens and frequencies produce JSON. Files must be UTF-8. PyPI publication is pending; see [release checklist](RELEASING.md).
+
+### Classroom exercise · تمرين صفي
+
+Read the three sentences. How many times do you hear *hādhā* (“this”)?
+Predict which words the counter will group together.
+
+اقرأ الجمل الثلاث. كم مرة تسمع «هذا»؟ توقّع الكلمات التي سيجمعها العدّاد.
+
+```sh
+python -m lisankit frequency --text "هذا كتاب. هذا قلم. وهذا كتاب."
+```
+
+“This is a book. This is a pen. And this is a book.”
+
+```json
+{"هذا": 2, "كتاب": 2, "قلم": 1, "وهذا": 1}
+```
+
+The speaker says “this” three times. The counter sees two standalone
+`هذا` tokens and one `وهذا` because it keeps the conjunction attached.
+Replace `وهذا` with `هذا` and run again. Which count changes to 3?
+Keep the original sentence for comparison. Token counts alone cannot
+tell you how often a grammatical form occurs inside a longer token.
+
+تسمع «هذا» ثلاث مرات، لكن العدّاد يجد «هذا» مرتين و«وهذا» مرة واحدة لأنه
+لا يفصل واو العطف. احتفظ بالنص الأصلي، ثم استبدل «وهذا» بـ«هذا» في نسخة
+وأعد التجربة. أيّ عدد أصبح ٣؟ لا يكفي عدّ الكلمات لمعرفة عدد مرات ورود
+صيغة داخل كلمة أطول.
